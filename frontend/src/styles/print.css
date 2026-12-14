@@ -1,0 +1,161 @@
+/* Screen preview containers for Invoice & Report Printing */
+.print-preview-shell {
+  background: #e2e8f0;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.invoice-sheet-a4 {
+  width: 210mm;
+  min-height: 260mm;
+  margin: 0 auto;
+  background: #ffffff;
+  color: #0f172a;
+  padding: 16mm 14mm;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.12);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.invoice-sheet-thermal {
+  width: 80mm;
+  margin: 0 auto;
+  background: #ffffff;
+  color: #000000;
+  padding: 6mm 4mm;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.12);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.invoice-a4-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 2px solid #0f172a;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.invoice-a4-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+}
+
+.invoice-a4-table th {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  padding: 8px 10px;
+  border-top: 1px solid #cbd5e1;
+  border-bottom: 1px solid #cbd5e1;
+  text-align: left;
+}
+
+.invoice-a4-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.invoice-a4-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.thermal-divider {
+  border: none;
+  border-top: 1px dashed #334155;
+  margin: 7px 0;
+}
+
+.thermal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10.5px;
+}
+
+.thermal-table th {
+  border-bottom: 1px dashed #334155;
+  padding: 3px 0;
+  text-align: left;
+}
+
+.thermal-table td {
+  padding: 3px 0;
+  vertical-align: top;
+}
+
+.thermal-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.print-only-root {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 8mm;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+
+  .sidebar,
+  .sidebar-backdrop,
+  .topbar,
+  .no-print,
+  .toast-container {
+    display: none !important;
+  }
+
+  .main-wrapper {
+    margin-left: 0 !important;
+  }
+
+  .page-container {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  .print-preview-shell {
+    background: #ffffff !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+
+  .invoice-sheet-a4,
+  .invoice-sheet-thermal {
+    box-shadow: none !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+  }
+
+  .invoice-sheet-a4 {
+    width: 100% !important;
+    min-height: auto !important;
+  }
+
+  .invoice-sheet-thermal {
+    width: 76mm !important;
+  }
+
+  .print-only-root {
+    display: block !important;
+  }
+
+  .card {
+    border: none !important;
+    box-shadow: none !important;
+  }
+}
